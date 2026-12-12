@@ -3,8 +3,10 @@
 ## Use in Zed
 
 Start a new Zed Agent conversation after installation so the skill catalog can
-refresh. Skills live in `.agents/skills/<name>/SKILL.md`; they are development
+refresh. Skills are found at `.agents/skills/<name>/SKILL.md`; they are development
 instructions, not runtime application features or separate registered agents.
+They are installed locally and are not committed to this repository (see
+[Source of truth and updates](#source-of-truth-and-updates)).
 
 Invoke `/mnemonic-evaluator` to review a supplied word, reading, meaning,
 candidate mnemonic, and learner objective. For example, ask it to assess a
@@ -19,7 +21,8 @@ authorize commits or pushes. The feature-branch and identity rules in
 
 ## Installed collection
 
-All nine canonical skills from `portable-agent-kit` are installed:
+The recommended local installation includes these canonical skills from
+`portable-agent-kit`:
 
 - `mnemonic-evaluator`
 - `git-workflow`
@@ -38,32 +41,31 @@ the kit's `agents/` directory are not included by the skill installer.
 
 ## Source of truth and updates
 
-Author and review skills in `portable-agent-kit/skills/`; do not independently
-edit the installed copies. Copies do not synchronize automatically. Synthetic
-behavioral evaluation scenarios live in the kit's `evals/skills/`; structural
-validation does not execute those scenarios.
+Author and review skills in `portable-agent-kit/skills/`; never edit an
+installed skill as a separate source. Synthetic behavioral evaluation scenarios
+live in the kit's `evals/skills/`; structural validation does not execute those
+scenarios.
 
-With this project checked out beside `portable-agent-kit`, run these commands
-**from the `portable-agent-kit` root** to preview and install the collection:
-
-```sh
-python3 scripts/install_skills.py --all --destination ../anki_mnemotic/.agents/skills --dry-run
-python3 scripts/install_skills.py --all --destination ../anki_mnemotic/.agents/skills
-```
-
-Identical copies are left unchanged. Differing copies are refused by default.
-To update a specific skill, first inspect any local changes and preview the
-backup/update using `--replace --dry-run`; after review, rerun without
-`--dry-run`. For example, from the same kit root:
+`.agents/` is ignored by Git: each developer installs the skills locally. With
+this project checked out beside `portable-agent-kit`, run these commands **from
+the `portable-agent-kit` root** to link the collection:
 
 ```sh
-python3 scripts/install_skills.py --skill mnemonic-evaluator --destination ../anki_mnemotic/.agents/skills --replace --dry-run
-python3 scripts/install_skills.py --skill mnemonic-evaluator --destination ../anki_mnemotic/.agents/skills --replace
+python3 scripts/install_skills.py --link --all --destination ../anki_mnemotic/.agents/skills --dry-run
+python3 scripts/install_skills.py --link --all --destination ../anki_mnemotic/.agents/skills
 ```
 
-Replacement saves a timestamped backup alongside the skills directory under
-`.agents/.skills-skill-backups/`. Inspect backups before deleting or committing
-anything; do not put private references or learner notes into skill copies.
+Links are relative symlinks to the kit, so skills stay current without
+reinstalling. They follow whatever is checked out in the kit, including
+uncommitted changes, and break if either checkout is moved; rerun the installer
+after moving one. To replace existing copies with links, add `--replace`: a copy
+that differs from the kit is first backed up under
+`.agents/.skills-skill-backups/`. Inspect backups before deleting anything; do
+not put private references or learner notes into skills.
+
+Where symlinks are unavailable, omit `--link` to install copies instead. Copies
+do not synchronize: update them with `--replace` after previewing with
+`--dry-run`.
 
 ## Application boundary
 

@@ -27,3 +27,6 @@ captures/
 *.anki2
 *.anki21
 *.anki21b
+
+# Locally installed agent skills (links to portable-agent-kit)
+.agents/
