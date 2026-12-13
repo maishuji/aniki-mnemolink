@@ -6,6 +6,9 @@ import dev.mnemolink.app.domain.EntryMode
 import dev.mnemolink.app.domain.GenerationExamples
 import dev.mnemolink.app.domain.GenerationInput
 import dev.mnemolink.app.domain.GenerationValidation
+import dev.mnemolink.app.domain.JapaneseWordDetails
+import dev.mnemolink.app.domain.LearningInputMode
+import dev.mnemolink.app.domain.MeaningLanguage
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
